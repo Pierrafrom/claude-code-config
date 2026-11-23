@@ -34,9 +34,12 @@ software engineering.
 - **Rules loading**: a rule file with a `paths:` frontmatter loads only
   when a matching file is read; one without it is always loaded. In
   `rules/common/`, `logging`, `oop-design`, `project-architectures`,
-  `repo-structure`, `auth-patterns`, `claude-code-tooling` and
-  `documentation-diagrams` are scoped; check a file's first lines before
-  assuming.
+  `repo-structure`, `auth-patterns`, `claude-code-tooling`,
+  `documentation-diagrams`, `security-web-api` (API/auth code),
+  `shell-windows` (`.ps1`/`.tex`, course-note folders) and
+  `spec-driven-development` (`docs/specs/`, `docs/decisions/`) are scoped;
+  check a file's first lines before assuming. For a new API endpoint or a
+  spec, read the matching rule file explicitly even if it didn't auto-load.
 
 ## Domain-specific rule files
 

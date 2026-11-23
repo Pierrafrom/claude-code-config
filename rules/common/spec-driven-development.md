@@ -1,3 +1,9 @@
+---
+paths:
+  - "**/docs/specs/**"
+  - "**/docs/decisions/**"
+---
+
 # Spec-driven development — lightweight, interview-first
 
 Doctrine behind the `spec-new`, `spec-plan`, `spec-tasks` and `spec-review`

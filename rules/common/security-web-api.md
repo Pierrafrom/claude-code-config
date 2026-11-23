@@ -1,3 +1,18 @@
+---
+paths:
+  - "**/api/**"
+  - "**/routes/**"
+  - "**/routers/**"
+  - "**/endpoints/**"
+  - "**/controllers/**"
+  - "**/handlers/**"
+  - "**/middleware/**"
+  - "**/middleware.*"
+  - "**/auth/**"
+  - "**/*auth*.ts"
+  - "**/*auth*.py"
+---
+
 # Web / API security — checklist
 
 Application-level complement to the DevSecOps section of

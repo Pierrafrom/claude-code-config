@@ -1,3 +1,12 @@
+---
+paths:
+  - "**/*.ps1"
+  - "**/*.tex"
+  - "**/compile.sh"
+  - "**/Summaries/**"
+  - "**/GI05/**"
+---
+
 # Native Windows profile (PowerShell + Docker) — course notes and OneDrive folders
 
 Companion to `rules/common/shell-fish.md` (shell detection and equivalence
