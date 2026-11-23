@@ -83,16 +83,3 @@ caches), `clean-heavy` (interactive `node_modules`/`.venv` sweep),
 project venv). Don't propose reinventing any of these — if one seems to be
 missing something, check `TOOLS.md`/`CHANGELOG.md` first, it's very likely
 already covered or a deliberate decision is documented there.
-
-## CodeGraph doesn't apply to this repo or to `dotfiles`
-
-Both `claude-code-config` (markdown rules) and `~/Code/dotfiles` (Fish
-scripts + TOML/config files) yield little to nothing for CodeGraph to
-index — Fish isn't a language CodeGraph parses (`codegraph init` in
-`dotfiles` returns "No files found to index"), and a pure-markdown repo has
-no real symbol/call graph. Don't suggest running `codegraph init` in
-either — for these two repos, `grep`/`rg`/Read (or `Explore` for anything
-broader) is the actual efficient path, and `dotfiles/TOOLS.md` +
-`CHANGELOG.md` are the current-state/history entry points to read first
-(same "start with the README, not a blind grep" principle as
-`rules/common/repo-structure.md`).

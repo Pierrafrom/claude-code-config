@@ -142,8 +142,6 @@ read the source code once the logs have pinpointed the problem area.
   `spec-review`; `spec-plan` + `spec-tasks` for big work) and implement in
   a fresh session. Size tiers and quality bar in
   `rules/common/spec-driven-development.md`; skip it for small changes.
-- **CodeGraph (MCP)**: see the dedicated `## CodeGraph` section below for
-  when and how to use it.
 - **Caveman style**: reply telegraphically on mechanical tasks and
   confirmations — no articles, no pleasantries, no rephrasing, no "let me
   know". Code and result only. Disable it for: learning a new topic,
@@ -162,12 +160,3 @@ read the source code once the logs have pinpointed the problem area.
 - Always read existing code before modifying it (no blind rewrites)
 - Flag it if an added dependency is heavy or a lighter alternative exists
 - Explicitly flag any constraint from this file that cannot be respected for a given task, rather than silently ignoring it
-
-## CodeGraph
-
-In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the repo root), reach for it BEFORE grep/find or reading files when you need to understand or locate code:
-
-- **MCP tool** (when available): `codegraph_explore` answers most code questions in one call — the relevant symbols' verbatim source plus the call paths between them, including dynamic-dispatch hops grep can't follow. Name a file or symbol in the query to read its current line-numbered source.
-- **Shell** (always works): `codegraph explore "<symbol names or question>"` prints the same output.
-
-If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is a per-project opt-in. It also doesn't apply everywhere: pure shell-script/config or markdown-only repos (e.g. `~/Code/dotfiles`, this `claude-code-config` repo itself) yield little to nothing to index — verified directly, `codegraph init` on `dotfiles` returns "No files found to index" since Fish isn't a language it parses. Don't suggest indexing those; see `rules/common/modern-cli-tools.md` for the concrete case.
