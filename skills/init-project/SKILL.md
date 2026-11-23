@@ -1,6 +1,7 @@
 ---
 name: init-project
-description: Interactively scaffolds a new project step by step — asks about stack, context/goals, team size, GitHub repo situation, other AI tools used by teammates, and rigor-level extras, then builds a working hello-world skeleton with all tooling configured (Python: ruff, pytest, pydocstyle; C/C++: CMake, vcpkg, clang-format, clang-tidy, cppcheck; plus pre-commit, logging, docs scaffold for either) and git/GitHub set up accordingly. Use when the user wants to start/init/bootstrap/scaffold a new project.
+description: "Interactively scaffolds a new project step by step — asks about stack, context/goals, team size, GitHub repo situation, other AI tools used by teammates, and rigor-level extras, then builds a working hello-world skeleton with all tooling configured (Python: ruff, pytest, pydocstyle; C/C++: CMake, vcpkg, clang-format, clang-tidy, cppcheck; plus pre-commit, logging, docs scaffold for either) and git/GitHub set up accordingly. Use when the user wants to start/init/bootstrap/scaffold a new project."
+model: sonnet
 ---
 
 # Init Project — step-by-step interactive scaffold
