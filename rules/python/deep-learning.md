@@ -81,7 +81,7 @@ explicit = true  # only packages that opt in use this index
 ## Lint adjustments for ML code
 
 - ML code conventionally uses `X`, `X_train`, `Y`: enable ruff `N803`/`N806` ignores for `src/**/models` and `notebooks`, with the justification in the config comment — do not rename `X` to satisfy the linter.
-- Add `NPY` (NumPy deprecations) and `PD` (pandas-vet) to `extend-select` when the project uses NumPy/pandas; `PERF` for hot loops.
+- Add `NPY` (NumPy deprecations) and `PD` (pandas-vet) to `extend-select` when the project uses NumPy/pandas; `PERF` is already in the base template.
 
 ## Data, artifacts, git
 
