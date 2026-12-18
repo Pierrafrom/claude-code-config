@@ -103,7 +103,7 @@ always Bash — full rule and Fish/PowerShell table in `rules/common/shell-fish.
   third-party tools evaluated and rejected (claude-mem, free-LLM routers)
   are in `rules/common/claude-code-tooling.md` — read it before changing
   model settings or adding a plugin.
-- **Sequential-thinking vs plan mode vs the `Plan` subagent** →
+- **Inline (adaptive) thinking vs plan mode vs the `Plan` subagent** →
   `rules/common/reasoning-planning-routing.md`.
 - **Spec-driven development** for new projects or large/ambiguous
   features → `rules/common/spec-driven-development.md`.

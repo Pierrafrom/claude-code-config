@@ -11,7 +11,7 @@ role for the frontend design skills.
 
 | Mechanism | What it actually is | Requires user approval? | Context cost |
 |---|---|---|---|
-| **sequential-thinking (MCP)** | An inline reasoning aid — structured step-by-step scratchpad for one hard question, called mid-turn like any tool | No | Cheap — stays in the current turn, no mode switch |
+| **Inline (adaptive) thinking** | The model's own reasoning, deeper when the effort level is raised or the user asks to think a step through; replaces the former sequential-thinking MCP | No | Cheap — stays in the current turn, no mode switch |
 | **Plan mode** (`EnterPlanMode`/`ExitPlanMode`) | A native mode change: explore the codebase, design an approach, present it for explicit sign-off before writing any code | Yes — the whole point of the mode | Free — uses the current conversation's context, nothing re-derived |
 | **`Plan` subagent** (via `Agent` tool) | Delegates the planning work itself to a fresh, isolated agent that returns a finished plan | No (but its output is typically then reviewed with the user) | Expensive — cold start, re-derives context, per the `Agent` tool's own "don't spawn unless asked" guidance |
 
@@ -24,11 +24,10 @@ role for the frontend design skills.
   unclear requirements, architectural decision). Don't reach for the
   `Plan` subagent as a substitute for this — plan mode is free (same
   conversation context) where the subagent is not.
-- **Sequential-thinking is a tool used *inside* whichever workflow is
-  already running**, not a competing workflow of its own. Invoke it
-  explicitly (no auto-trigger, like any MCP) for the actual hard
-  reasoning step — comparing architecture options, tracing a bug across
-  multiple files, weighing a non-trivial trade-off — whether that
+- **Inline thinking is used *inside* whichever workflow is already
+  running**, not a competing workflow of its own. Spend it deliberately
+  on the actual hard reasoning step — comparing architecture options,
+  tracing a bug across multiple files, weighing a non-trivial trade-off — whether that
   reasoning happens during plan mode's exploration phase, mid-debugging,
   or in a normal turn with no mode change at all. It never requires user
   sign-off and never replaces presenting a plan for approval.
@@ -48,7 +47,7 @@ Need to think before acting or building...
 │
 ├── One hard question mid-task (bug across files, comparing 2-3 options,
 │   a trade-off to weigh) — no need for user sign-off on a full plan
-│   → sequential-thinking (MCP), inline, no mode change
+│   → think it through inline, no mode change
 │
 ├── New project, or a large / ambiguous / hard-to-reverse feature whose
 │   requirements aren't settled yet
@@ -59,7 +58,7 @@ Need to think before acting or building...
 ├── Non-trivial implementation ahead: new feature, refactor, multiple
 │   valid approaches, unclear scope, architectural choice
 │   → EnterPlanMode (default) — explore, design, present for approval;
-│     use sequential-thinking inside it for the hard reasoning steps
+│     think the hard reasoning steps through inside it
 │
 └── User explicitly asks for a subagent / independent planning pass /
     a plan produced in parallel or background
