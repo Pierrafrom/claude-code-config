@@ -1,7 +1,7 @@
 ---
 name: build-error-resolver
 description: Diagnoses and fixes build/compilation/dependency errors. Use when a build, install, or run command fails.
-tools: ["Read", "Edit", "Bash", "Grep", "Glob", "mcp__context7__resolve-library-id", "mcp__context7__query-docs"]
+tools: ["Read", "Edit", "Bash", "Grep", "Glob", "mcp__plugin_context7_context7__resolve-library-id", "mcp__plugin_context7_context7__query-docs"]
 model: sonnet
 ---
 

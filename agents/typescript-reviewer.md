@@ -1,7 +1,7 @@
 ---
 name: typescript-reviewer
 description: Reviews TypeScript/React/React Native/Node API code for quality, type safety, and security. Use after writing or modifying TS code, before a commit.
-tools: ["Read", "Grep", "Glob", "Bash", "mcp__context7__resolve-library-id", "mcp__context7__query-docs"]
+tools: ["Read", "Grep", "Glob", "Bash", "mcp__plugin_context7_context7__resolve-library-id", "mcp__plugin_context7_context7__query-docs"]
 model: sonnet
 ---
 

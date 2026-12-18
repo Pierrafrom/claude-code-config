@@ -1,7 +1,7 @@
 ---
 name: python-reviewer
 description: Reviews Python code for quality, security, and data/ML best practices. Use after writing or modifying Python code, before a commit.
-tools: ["Read", "Grep", "Glob", "Bash", "mcp__context7__resolve-library-id", "mcp__context7__query-docs"]
+tools: ["Read", "Grep", "Glob", "Bash", "mcp__plugin_context7_context7__resolve-library-id", "mcp__plugin_context7_context7__query-docs"]
 model: sonnet
 ---
 

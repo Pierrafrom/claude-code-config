@@ -90,7 +90,10 @@
     "ui-ux-pro-max@ui-ux-pro-max-skill": true,
     "accesslint@accesslint": true,
     "humanizer@humanizer": true,
-    "avoid-ai-writing@conorbronsdon-skills": true
+    "avoid-ai-writing@conorbronsdon-skills": true,
+    "context7@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {

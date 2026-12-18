@@ -18,7 +18,7 @@ in training memory when up-to-date docs are available.
 
 ## How to check — priority order
 
-1. **Context7 MCP** (connected by default in `settings.json`) → always first. No need to say "use context7" explicitly every time: this rule stands as a permanent instruction — invoke Context7 as soon as a lib/API is involved in the current task, without asking for confirmation. Mention the version if known (e.g. "Next.js 15", "Pydantic v2") for a more precise lookup.
+1. **Context7 MCP** (official `context7@claude-plugins-official` plugin, enabled in `settings.json`; authenticate once with `/mcp`) → always first. No need to say "use context7" explicitly every time: this rule stands as a permanent instruction — invoke Context7 as soon as a lib/API is involved in the current task, without asking for confirmation. Mention the version if known (e.g. "Next.js 15", "Pydantic v2") for a more precise lookup.
 2. **Web search** as a fallback if Context7 doesn't resolve the lib ("library not found") or returns an insufficient answer.
 3. Never combine both for the same question if the first source already answered clearly — one pass is enough.
 

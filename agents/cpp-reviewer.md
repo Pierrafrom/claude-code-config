@@ -1,7 +1,7 @@
 ---
 name: cpp-reviewer
 description: Reviews C/C++ code for quality, memory safety, and modern idioms. Use after writing or modifying C/C++ code, before a commit.
-tools: ["Read", "Grep", "Glob", "Bash", "mcp__context7__resolve-library-id", "mcp__context7__query-docs"]
+tools: ["Read", "Grep", "Glob", "Bash", "mcp__plugin_context7_context7__resolve-library-id", "mcp__plugin_context7_context7__query-docs"]
 model: sonnet
 ---
 
