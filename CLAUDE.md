@@ -24,6 +24,8 @@ software engineering.
   starting any UI work.
 - Fullstack TypeScript: Expo web/iOS/Android + Hono API + Postgres + BullMQ
   workers, pnpm monorepo.
+- Rust: personal CLI tools (film library utilities first), installed in
+  WSL and on Windows (rustup, MSVC host) — `rules/rust/*`.
 - C/C++: coursework and personal systems/application projects, not
   safety-critical by default (see `rules/cpp/c-patterns.md`'s routing
   note if that ever changes).
@@ -53,6 +55,7 @@ Load by project context — routing logic is in each file:
 - DevOps (CI/CD, Docker, GitOps/IaC, observability, DevSecOps) → `rules/devops/devops.md`; background jobs/queues → `rules/devops/queues-and-workers.md`
 - Web/API security checklist (OWASP API Top 10) → `rules/common/security-web-api.md`; authentication wiring → `rules/common/auth-patterns.md`
 - TypeScript/JavaScript typing, lint, patterns, architecture → `rules/typescript/*` (incl. Hono API structure, Drizzle ORM); Expo / React Native / NativeWind → `rules/frontend/expo-react-native.md`
+- Rust idioms (ownership, errors, type design) and tooling (clippy `[lints]`, rustfmt, nextest, llvm-cov, cargo-deny) → `rules/rust/*`
 - C/C++ idioms, lint (clang-format/clang-tidy/cppcheck), build (CMake/vcpkg) → `rules/cpp/*`; MSVC/Visual Studio native projects (C++/CLI, WinForms, COM, existing `.sln`) → `rules/cpp/msvc-visual-studio.md`
 - Which frontend design skill/plugin to use, by surface type → `rules/frontend/design-skill-routing.md`
 - Project directory structure by stack (Next.js, Turborepo, Expo + Hono, FastAPI, data science/MLOps, dbt) → `rules/common/project-architectures.md` (these are patterns to converge toward, not mandates — read the governing-rule note there before applying one rigidly)

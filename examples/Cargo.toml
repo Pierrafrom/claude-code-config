@@ -1,0 +1,55 @@
+# Rust package template (see rules/rust/lint-strict.md).
+# Base: doc.rust-lang.org/cargo/reference/lints.html and the Clippy lint
+# groups (rust-lang.github.io/rust-clippy) — the official groups are the
+# baseline, individual lints only tighten them. Checked against Rust 1.100
+# (edition 2024) on 2026-12-18; re-check Clippy's changelog on upgrades.
+# Clippy's `pedantic` group is "rather strict or with occasional false
+# positives" by its maintainers' own description: it gains lints on minor
+# Rust releases, so a toolchain bump can surface new warnings.
+#
+# For a workspace, move both [lints.*] tables to the root Cargo.toml under
+# [workspace.lints.rust] / [workspace.lints.clippy] and put
+# `[lints] workspace = true` in each member crate.
+
+[package]
+name = "my-project"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = ""
+license = "MIT"
+
+[dependencies]
+# Errors: `thiserror` for library error types, `anyhow` only in binaries
+# (rules/rust/rust-patterns.md). Add with `cargo add <crate>`.
+
+[dev-dependencies]
+# proptest = "..."   # property-based tests for parsers (cargo add --dev proptest)
+
+[lints.rust]
+unsafe_code = "forbid"          # no unsafe without an explicit, reviewed opt-out
+missing_docs = "warn"           # every public item documented (rustdoc)
+unused_qualifications = "warn"
+
+[lints.clippy]
+# Groups first, at lower priority, so the individual lints below win.
+all = { level = "warn", priority = -1 }        # correctness, suspicious, style, complexity, perf
+pedantic = { level = "warn", priority = -1 }
+# Restriction lints matching rules/common/coding-style.md:
+unwrap_used = "warn"            # no panicking shortcut in library code
+expect_used = "warn"
+dbg_macro = "warn"              # no debug code before a commit
+print_stdout = "warn"           # output goes through a logger or an explicit writer
+todo = "warn"
+unimplemented = "warn"
+# Pedantic lints judged too noisy for this config, each with its reason:
+module_name_repetitions = "allow"   # `subtitle::SubtitleFile` reads fine; renaming hurts more
+must_use_candidate = "allow"        # flags almost every getter; #[must_use] is added where it matters
+
+# Tests may unwrap/expect: a panic is exactly how a test fails.
+# Put `#![cfg_attr(test, allow(clippy::unwrap_used, clippy::expect_used))]`
+# at the top of lib.rs/main.rs (Cargo has no per-target lint table).
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

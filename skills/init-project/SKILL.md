@@ -1,6 +1,6 @@
 ---
 name: init-project
-description: "Interactively scaffolds a new project step by step — asks about stack, context/goals, team size, GitHub repo situation, other AI tools used by teammates, and rigor-level extras, then builds a working hello-world skeleton with all tooling configured (Python: ruff, pytest, pydocstyle; C/C++: CMake, vcpkg, clang-format, clang-tidy, cppcheck; plus pre-commit, logging, docs scaffold for either) and git/GitHub set up accordingly. Use when the user wants to start/init/bootstrap/scaffold a new project."
+description: "Interactively scaffolds a new project step by step — asks about stack, context/goals, team size, GitHub repo situation, other AI tools used by teammates, and rigor-level extras, then builds a working hello-world skeleton with all tooling configured (Python: ruff, pytest, pydocstyle; Rust: cargo, clippy lints, rustfmt, nextest, cargo-deny; C/C++: CMake, vcpkg, clang-format, clang-tidy, cppcheck; plus pre-commit, logging, docs scaffold for either) and git/GitHub set up accordingly. Use when the user wants to start/init/bootstrap/scaffold a new project."
 model: sonnet
 ---
 
@@ -20,9 +20,10 @@ for branching/multiple-choice decisions; use plain conversational questions
 for open-ended context (project description, goals) where fixed options
 would be too restrictive.
 
-Templates/tooling exist in this config for **Python** and **C/C++** — see
-`rules/common/repo-structure.md` (Python) and `rules/cpp/build-architecture.md`
-(C/C++), both backed by copy-paste config in `examples/`. If the project
+Templates/tooling exist in this config for **Python**, **Rust** and **C/C++** — see
+`rules/common/repo-structure.md` (Python), `rules/rust/lint-strict.md` (Rust)
+and `rules/cpp/build-architecture.md` (C/C++), all backed by copy-paste config
+in `examples/`. If the project
 turns out to need another language, say so explicitly and adapt using that
 ecosystem's own standard tools rather than forcing either template.
 
@@ -31,6 +32,7 @@ ecosystem's own standard tools rather than forcing either template.
 ```
 AskUserQuestion: "What's this project's primary language/stack?"
   - Python (data/ML, scripts, APIs, dashboards)
+  - Rust (CLI tools, fast file/media processing, systems)
   - C/C++ (systems, coursework labs, CLI tools)
   - Something else (I'll say what)
 ```
@@ -53,6 +55,9 @@ real hello-world entry point with a matching passing test.
 Stack-specific, per Step 0's answer:
 - **Python**: `pyproject.toml` with the standard ruff/pytest/pydocstyle
   config, `src/<package>/` + `tests/` layout.
+- **Rust**: `cargo new` package with the `[lints]` table and
+  `rustfmt.toml` from `examples/`, `src/lib.rs` + thin `src/main.rs` +
+  `tests/` layout.
 - **C/C++**: `CMakeLists.txt` + `CMakePresets.json` + `vcpkg.json` +
   `.clang-format` + `.clang-tidy`, `include/<project>/` + `src/` + `tests/`
   layout per `rules/cpp/build-architecture.md` level 1 (small tool — the
@@ -132,7 +137,7 @@ are visible/hard-to-reverse actions.
 
 ```
 AskUserQuestion (multiSelect): "Anything else to set up now?"
-  - GitHub Actions CI (Recommended) — ruff+mypy+pytest for Python, or CMake+sanitizers+clang-tidy+cppcheck for C/C++
+  - GitHub Actions CI (Recommended) — ruff+mypy+pytest for Python, fmt+clippy+nextest+cargo-deny for Rust, or CMake+sanitizers+clang-tidy+cppcheck for C/C++
   - Issue and PR templates
   - CODEOWNERS (only offer if Step 2 was "with a team")
   - Dependabot for dependency updates
@@ -163,7 +168,7 @@ Shared across both stacks:
 - **`README.md`**: built FROM the Step 1 context, not a generic template — one-liner, install, run, test commands that match what was actually set up here, link to `docs/` if created.
 - **Project `CLAUDE.md`**: project-specific context only (goal, stack specifics, team) — never repeat the global `~/.claude/CLAUDE.md` (see `rules/common/repo-structure.md`).
 - **`.github/copilot-instructions.md`**: always, unconditionally — invoke the `copilot-instructions` skill rather than duplicating its logic here.
-- **`.github/workflows/ci.yml`** (only if CI was selected in Step 4): for Python, copy `examples/.github/workflows/ci.yml` as-is (ruff+mypy+pytest, same gate as the local pre-commit hook); for C/C++, copy `examples/.github/workflows/ci-cpp.yml` as-is (CMake sanitized preset + clang-format + clang-tidy + cppcheck + CTest). Never improvised from scratch, so CI and local checks never silently drift apart. Check `astral-sh/setup-uv`'s (Python) or the toolchain apt packages' (C/C++) current versions against the template's pinned versions before leaving them in place.
+- **`.github/workflows/ci.yml`** (only if CI was selected in Step 4): for Python, copy `examples/.github/workflows/ci.yml` as-is (ruff+mypy+pytest, same gate as the local pre-commit hook); for Rust, copy `examples/.github/workflows/ci-rust.yml` as-is (fmt + clippy + nextest with coverage + doc tests + cargo-deny); for C/C++, copy `examples/.github/workflows/ci-cpp.yml` as-is (CMake sanitized preset + clang-format + clang-tidy + cppcheck + CTest). Never improvised from scratch, so CI and local checks never silently drift apart. Check `astral-sh/setup-uv`'s (Python) or the toolchain apt packages' (C/C++) current versions against the template's pinned versions before leaving them in place.
 - **AI instructions for other tools** (only the ones selected in Step 2):
   - Cursor → `.cursor/rules/project.mdc` (current convention as of writing — verify via web search if this has moved, conventions for these tools shift fast)
   - Windsurf → `.windsurfrules`
@@ -182,6 +187,14 @@ Shared across both stacks:
 - **`src/<package>/logging_config.py`**: copy from `examples/logging_config.py`.
 - **Hello world**: `src/<package>/__init__.py`, `src/<package>/main.py` (or `cli.py`) with one real function returning/printing a greeting, complete Google-style docstring, and `tests/test_main.py` with a passing test for it — this proves the whole toolchain (ruff, pytest, pydocstyle) actually works end to end, not just that files exist.
 
+### If Rust (Step 0)
+
+- **Package**: `cargo new <name>` (binary) or `cargo new --lib <name>`; it already creates `.gitignore` and `src/`. Edition 2024.
+- **`Cargo.toml`**: merge in `examples/Cargo.toml`'s `[lints.rust]`, `[lints.clippy]` and `[profile.release]` tables and set `rust-version` to the installed `rustc --version`. Add crates with `cargo add` (`thiserror` for a library, `anyhow` + `clap --features derive` for a CLI), never by hand-editing versions.
+- **`rustfmt.toml`**: copy from `examples/` as-is.
+- **`deny.toml`**: `cargo deny init`, then tighten per `rules/rust/lint-strict.md` (advisories deny, license allow-list).
+- **Hello world**: `src/lib.rs` with one real public function (e.g. a greeting builder) and a rustdoc comment with an `# Examples` doc test, `src/main.rs` calling it, a unit test in `#[cfg(test)] mod tests` and one integration test in `tests/` — this proves fmt, clippy, unit, integration and doc tests all work end to end.
+
 ### If C/C++ (Step 0)
 
 - **Folder tree** per `rules/cpp/build-architecture.md` level 1: `include/<project>/`, `src/`, `tests/`, `docs/`.
@@ -197,7 +210,7 @@ Shared across both stacks:
 1. `git init` if not already a repo
 2. Install pre-commit and wire the hook:
    - **Python project**: `uv add --dev pre-commit && uv run pre-commit install` (never a bare `pip install` — see `rules/common/coding-style.md`).
-   - **C/C++ project** (no Python venv to anchor a dev dependency to): `uv tool install pre-commit` (idempotent global install, see `dotfiles/TOOLS.md`'s uv-managed tools) then plain `pre-commit install` inside the repo.
+   - **Rust or C/C++ project** (no Python venv to anchor a dev dependency to): `uv tool install pre-commit` (idempotent global install, see `dotfiles/TOOLS.md`'s uv-managed tools) then plain `pre-commit install` inside the repo.
 3. First commit: `chore: initial project scaffold` (conventional format, see `rules/common/coding-style.md`)
 4. Remote setup / `gh repo create` per Step 3, then push
 5. Branch protection per Step 2/3, after the push
@@ -210,6 +223,15 @@ uv run ruff check .
 uv run mypy src
 uv run pytest
 uv run python -m <package>   # or however the hello-world entry point runs
+```
+
+**Rust**:
+```fish
+cargo fmt --all --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo nextest run && cargo test --doc
+cargo deny check
+cargo run
 ```
 
 **C/C++**:

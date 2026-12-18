@@ -59,3 +59,20 @@ repos:
         entry: cppcheck --enable=all --error-exitcode=1 --suppress=missingIncludeSystem
         language: system
         types_or: [c, c++]
+
+  # Rust projects only (see rules/rust/lint-strict.md). Local hooks: cargo
+  # must see the real workspace and toolchain, same rationale as mypy above.
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --all --check
+        language: system
+        types: [rust]
+        pass_filenames: false
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --all-targets --all-features -- -D warnings
+        language: system
+        types: [rust]
+        pass_filenames: false

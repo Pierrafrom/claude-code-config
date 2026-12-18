@@ -1,0 +1,4 @@
+# rustfmt: the defaults ARE the official Rust style (doc.rust-lang.org/style-guide),
+# so this file only pins the style edition — never re-tune widths or brace
+# styles per project (rules/common/config-standards.md). Checked 2026-12-18.
+style_edition = "2024"
