@@ -8,17 +8,19 @@ dependencies = []
 # Managed with uv: `uv sync` to install, `uv add <pkg>` / `uv add --dev <pkg>`
 # to add a dependency — never edit this list by hand and forget `uv.lock`.
 [dependency-groups]
-dev = ["ruff", "pytest", "pytest-cov", "mypy", "mdformat", "mdformat-gfm"]
+dev = ["ruff", "pytest", "pytest-cov", "mypy", "mdformat", "mdformat-gfm", "hypothesis"]
 
 # ---- Ruff: lint + format + imports + modernization, a single tool ----
+# Base: docs.astral.sh/ruff/rules/ — Ruff's default set (E4, E7, E9, F) kept
+# underneath via extend-select, never redeclared (rules/common/config-standards.md).
+# Checked against ruff 0.17.x on 2026-12-18; re-check the changelog on upgrades.
 [tool.ruff]
 line-length = 88
 target-version = "py311"
 
 [tool.ruff.lint]
-select = [
+extend-select = [
     "E", "W",   # pycodestyle
-    "F",        # pyflakes (dead code, unused imports)
     "I",        # isort (import sorting)
     "N",        # pep8-naming
     "UP",       # pyupgrade (modern syntax)
@@ -32,11 +34,23 @@ select = [
     "D",        # pydocstyle (docstring presence + format, see rules/common/documentation.md)
     "TID",      # tidy-imports (bans relative imports)
     "ANN",      # flake8-annotations (missing type hints, pairs with mypy --strict)
+    # Mechanical enforcement of rules written in rules/common/coding-style.md:
+    "FBT",      # boolean positional "flag" parameters
+    "T20",      # print/pprint left in code (debug code before commit)
+    "ERA",      # commented-out code (dead code)
+    "BLE",      # blind `except Exception`
+    "PLR2004",  # magic values in comparisons
+    "S",        # flake8-bandit (security)
+    "PT",       # pytest style
+    "C4",       # comprehensions
+    "PERF",     # performance anti-patterns
+    "RUF",      # Ruff-specific rules
 ]
-ignore = []
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["D", "ANN"]  # test names are descriptive (test_<behavior>_<condition>), no docstring/annotation required
+# test names are descriptive (test_<behavior>_<condition>), no docstring/annotation
+# required; asserts and literal expected values are the point of a test
+"tests/*" = ["D", "ANN", "S101", "PLR2004", "FBT"]
 "__init__.py" = ["D104"]  # package docstring optional for thin __init__ files
 
 # ML/DL projects (see rules/python/deep-learning.md): also add "NPY", "PD",

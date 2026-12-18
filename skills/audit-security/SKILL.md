@@ -43,11 +43,18 @@ git log --all --full-history -- .env
 
 ### 3. Vulnerable dependencies
 
+Python (uv project):
 ```fish
-uvx pip-audit
+uv export --frozen --no-emit-project --format requirements-txt --no-hashes > /tmp/audit-req.txt
+uvx pip-audit -r /tmp/audit-req.txt
 ```
 
-(`uvx` runs the tool in an ephemeral environment — no need to add it as a project dependency for an occasional audit, see `rules/python/python-patterns.md`)
+(`uvx` runs the tool in an ephemeral environment — no need to add it as a project dependency for an occasional audit, see `rules/python/python-patterns.md`. A bare `uvx pip-audit` would audit that ephemeral environment, not the project, hence the export. `uv audit` does the same in one step once it leaves preview.)
+
+Rust:
+```fish
+cargo deny check advisories   # or `cargo audit` if no deny.toml
+```
 
 List each CVE found with its severity, the affected package, and the
 fixed version available — without updating automatically (a version

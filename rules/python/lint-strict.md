@@ -39,13 +39,16 @@ target-version = "py311"
 
 [tool.ruff.lint]
 extend-select = [
-  "E", "W", "F", "I", "N", "UP", "B", "SIM", "C90", "ARG", "RET", "PTH",
+  "E", "W", "I", "N", "UP", "B", "SIM", "C90", "ARG", "RET", "PTH",
   "LOG", "D", "TID", "ANN",
+  "FBT", "T20", "ERA", "BLE", "PLR2004", "S", "PT", "C4", "PERF", "RUF",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S", "ARG"]  # relax as needed, never globally
+"tests/*" = ["D", "ANN", "S101", "PLR2004", "FBT"]  # relax as needed, never globally
 ```
+
+Full commented version: `examples/pyproject.toml`.
 
 Minimum enabled ruff categories:
 - `E`, `W` — pycodestyle (PEP8 style, including `E711`/`E712` forcing `is`/`is not` against `None`/`True`/`False` rather than `==`)
@@ -63,6 +66,23 @@ Minimum enabled ruff categories:
 - `D` — pydocstyle (enforces docstring presence and format on public modules/classes/functions — the mechanical enforcement of the docstring rule in `rules/common/documentation.md`)
 - `TID` — tidy-imports: bans relative imports (`ban-relative-imports = "all"`) in favor of absolute imports everywhere
 - `ANN` — flake8-annotations: flags missing type hints on function signatures — the lint-side enforcement that pairs with the mypy strict baseline below
+
+Categories that turn rules written in prose elsewhere in this config into
+mechanical checks (a rule a linter enforces is a rule nobody forgets):
+
+| Category | Enforces |
+|---|---|
+| `FBT` | No boolean "flag" parameter (`rules/common/coding-style.md`, naming) |
+| `T20` | No `print` debug code left before a commit (commit checklist) |
+| `ERA` | No commented-out code (zero dead code) |
+| `BLE` | No blind `except Exception` outside a system boundary (`rules/python/oop-idioms.md`) |
+| `PLR2004` | No magic numbers in comparisons (clean-code rules) |
+| `S` | Security patterns (bandit): `eval`, unsafe `pickle`/`yaml`, shell injection, hardcoded secrets |
+| `PT`, `C4`, `PERF`, `RUF` | pytest style, comprehensions, performance anti-patterns, Ruff's own correctness rules |
+
+Add categories one at a time on an existing project (Ruff's own advice):
+each one lands as a separate cleanup commit. Never use `ALL`: it silently
+enables every new rule on each upgrade.
 
 Formatting specifics handled automatically by `ruff format` (no manual
 enforcement needed, but worth knowing what's covered): 4-space
@@ -108,13 +128,31 @@ non-trivial.
   never suppress it without the documented `# type: ignore[<code>]`
   justification described in `rules/python/typing-strict.md`.
 
-## Sources to watch (best-practice drift)
+## Related tooling (as of 2026-12-18)
+
+- **ty** (Astral's type checker, 1.0 on 2026-12-01): much faster than mypy,
+  but parity with `mypy --strict` (an annotation-requiring mode) is not
+  established yet. mypy stays the gate; re-evaluate ty at its next minor
+  releases.
+- **Code intelligence**: the official `pyright-lsp` plugin (needs the
+  `pyright` binary, `npm install -g pyright`) gives Claude go-to-definition
+  and type errors instead of text search only.
+- **Dependency audit**: `uv audit` (preview since uv 0.10.12, OSV database)
+  or `pip-audit` on `uv export --format requirements-txt` in CI (a bare
+  `uvx pip-audit` audits its own isolated environment, not the project);
+  both exit non-zero on a known vulnerability.
+- **Property-based tests**: `hypothesis` for parsers and pure transforms
+  (subtitle files, naming rules): it finds the edge cases example tests miss.
+
+## Sources to watch (best-practice drift, as of 2026-12-18)
 
 | Domain | Canonical source | Change signal |
 |---|---|---|
 | Ruff rules | docs.astral.sh/ruff/rules/ | Changelog: github.com/astral-sh/ruff |
 | Ruff configuration | docs.astral.sh/ruff/configuration/ | Same changelog |
 | mypy options | mypy.readthedocs.io/en/stable/config_file.html | mypy changelog |
+| ty | astral.sh/blog, docs.astral.sh/ty | Strict-mode parity with mypy |
+| uv audit | docs.astral.sh/uv (CLI reference) | Leaving preview |
 | Python style (PEPs) | peps.python.org | Newly accepted PEPs |
 
 A config generated today is a snapshot of current best practice, not a

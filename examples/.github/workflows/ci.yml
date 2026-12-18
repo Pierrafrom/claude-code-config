@@ -35,3 +35,11 @@ jobs:
 
       - name: Tests
         run: uv run pytest
+
+      # Known vulnerabilities in the locked dependencies (OSV database).
+      # `uv audit` is still a preview feature (2026-12); switch to it once
+      # stable, see rules/python/lint-strict.md.
+      - name: Dependency audit
+        run: |
+          uv export --frozen --no-emit-project --format requirements-txt --no-hashes > audit-requirements.txt
+          uvx pip-audit -r audit-requirements.txt
